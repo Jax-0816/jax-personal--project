@@ -1,0 +1,12 @@
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { knowledgeApi } from '../../api/knowledgeApi';
+import AsyncState from '../../components/AsyncState';
+import KnowledgeCard from '../../components/KnowledgeCard';
+import type { KnowledgeItem, Topic } from '../../domain/knowledge';
+
+export default function AppTopicDetailPage() {
+  const { id = '' } = useParams(); const navigate = useNavigate(); const [data, setData] = useState<{ topic: Topic; items: KnowledgeItem[] } | null>(null); const [title, setTitle] = useState(''); const [error, setError] = useState<string | null>(null); useEffect(() => { knowledgeApi.getTopic(id).then((result) => { setData(result); setTitle(`${result.topic.title}：阶段性总结`); }).catch((err: Error) => setError(err.message)); }, [id]);
+  if (!data) return <div className="workspace-page"><AsyncState loading={!error} error={error} /></div>;
+  return <div className="workspace-page"><Link className="reading-back" to="/app/topics">← 返回专题</Link><header className="workspace-heading"><div><span>{data.topic.type.toUpperCase()}</span><h1>{data.topic.title}</h1><p>{data.topic.description}</p></div><button onClick={async () => { const updated = await knowledgeApi.updateTopic(data.topic.id, { visibility: data.topic.visibility === 'published' ? 'private' : 'published' }); setData({ ...data, topic: updated }); }}>{data.topic.visibility === 'published' ? '设为私有' : '公开专题'}</button></header><section className="output-generator"><div><span>AI SYNTHESIS</span><h2>生成带来源的专题总结</h2><p>AI 只使用当前专题条目，并在核心结论后标注来源 ID。生成结果先进入输出中心草稿。</p></div><div><input value={title} onChange={(event) => setTitle(event.target.value)} /><button className="primary-action" onClick={async () => { try { const output = await knowledgeApi.generateOutput(data.topic.id, title); navigate(`/app/outputs/${output.id}`); } catch (err) { setError(err instanceof Error ? err.message : '生成失败'); } }}>生成总结草稿</button></div></section>{error ? <p className="form-error">{error}</p> : null}<section className="workspace-section"><div className="workspace-section-head"><div><span>Connected knowledge</span><h2>{data.items.length} 条专题知识</h2></div></div><AsyncState empty={!data.items.length} emptyTitle="这个专题还没有知识" emptyDescription="在知识编辑器中勾选该专题即可加入。" />{data.items.length ? <div className="knowledge-grid">{data.items.map((item) => <KnowledgeCard key={item.id} item={item} privateMode />)}</div> : null}</section></div>;
+}

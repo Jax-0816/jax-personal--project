@@ -8,12 +8,6 @@ export default defineConfig({
   server: {
     host: '127.0.0.1',
     port: 4283,
-    proxy: {
-      '/api': {
-        target: 'http://localhost:4284',
-        changeOrigin: true,
-      },
-    },
   },
   build: {
     target: 'es2020',

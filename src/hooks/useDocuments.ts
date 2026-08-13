@@ -102,7 +102,7 @@ export function useDocuments() {
       }),
     });
     if (!res.ok) {
-      const data = await res.json().catch(() => null);
+      const data = await res.json().catch(() => null) as { error?: string } | null;
       throw new Error(data?.error || '保存文本失败');
     }
 
@@ -127,7 +127,7 @@ export function useDocuments() {
       body: JSON.stringify({ name: name.trim(), content: trimmedContent }),
     });
     if (!res.ok) {
-      const data = await res.json().catch(() => null);
+      const data = await res.json().catch(() => null) as { error?: string } | null;
       throw new Error(data?.error || '更新文本失败');
     }
 

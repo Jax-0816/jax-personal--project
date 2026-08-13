@@ -1,12 +1,36 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "jax-personal--project",
-  "compatibility_date": "2026-06-18",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-06-23",
   "observability": {
     "enabled": true
   },
   "assets": {
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jax-knowledge-production",
+      "database_id": "2cf20aa8-45f6-4e05-afc8-2fd211d0ec33"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "workflows": [
+    {
+      "binding": "PROCESS_SOURCE",
+      "name": "jax-process-source",
+      "class_name": "ProcessSourceWorkflow"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production",
+    "ACCESS_AUD": "",
+    "ACCESS_TEAM_DOMAIN": ""
   },
   "compatibility_flags": [
     "nodejs_compat"

@@ -1,33 +1,30 @@
 # Product
 
-## Register
+## Positioning
 
-brand
+Jax Knowledge 是“私有知识工作台 + 可选择发布的公共知识花园”，不是以履历展示为中心的作品集。
 
-## Users
+## Primary user
 
-Visitors, recruiters, collaborators, and future clients who need to quickly understand Jax's background, project work, skills, notes, and contact paths.
+主要用户是 Jax 本人。访客只接触经过明确发布的知识、专题、总结、项目与关于信息。
 
-## Product Purpose
+## Core outcome
 
-This site is a personal portfolio and working archive. It presents project work, personal background, skill documents, notes, and contact information in a clear, modern, and maintainable web experience.
+系统帮助用户可靠地完成：收集 → 提炼 → 确认 → 关联 → 综合 → 发布，并让任一正式知识都能追溯原始来源、修改版本与 AI 建议。
 
-## Brand Personality
+## Product rules
 
-Calm, precise, and polished. The interface should feel current and confident without looking flashy, old-fashioned, or overly technical.
+- 原始资料永远先保存，解析或 AI 失败不能丢失原件。
+- AI 只建议，不自动修改、删除或发布。
+- 私有与公开使用不同 API 和 DTO；公开接口不得返回来源对象、内部标签、AI 记录或 R2 Key。
+- 迁移内容默认私有；只有 `organized` 且标题、摘要、正文完整的知识才能发布。
+- 撤回后内容必须立即从公开接口消失。
+- 全量导出必须覆盖 Markdown、JSON 元数据、专题关系和原始附件。
 
-## Anti-references
+## Design direction
 
-Avoid heavy dark sci-fi styling, excessive glassmorphism, glowing borders, oversized capsule buttons, dense visual effects, and old portal-style layouts.
+浅色、克制、阅读优先。公开花园强调知识方向和专题，私有工作台强调信息密度、状态与快速操作。支持键盘操作、清晰焦点、长中文/URL 换行、移动端和 `prefers-reduced-motion`。
 
-## Design Principles
+## First-version boundary
 
-- Make the first screen explain who this is and what the visitor can explore.
-- Let content hierarchy lead; effects should support the reading path.
-- Keep the visual system light, clean, and smooth with restrained dark accents.
-- Preserve all existing editing, upload, document, and project workspace functions.
-- Use responsive layouts that feel intentional on desktop and mobile.
-
-## Accessibility & Inclusion
-
-Respect reduced-motion preferences, maintain readable text contrast, keep controls keyboard-accessible, and avoid layouts where long Chinese or URL text can overflow.
+首版不引入 Vectorize、聊天式 RAG、多用户协作、音视频转写或浏览器扩展。先用 D1 FTS5 和中文回退建立可靠知识闭环，再依据真实内容规模和搜索数据决定后续投入。
